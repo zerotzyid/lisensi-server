@@ -106,6 +106,7 @@ app.post('/api/license/create', async (req, res) => {
     const record = (await store.get(key)) || {};
     record.revoked = false;
     record.note = note || record.note;
+    record.exp = Number(exp) || 0;
     record.created_at = record.created_at || new Date().toISOString();
     await store.set(key, record);
 
