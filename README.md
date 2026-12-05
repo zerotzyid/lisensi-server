@@ -2,6 +2,12 @@
 
 License server (Express) untuk tema Atrium Pterodactyl. Siap deploy ke Vercel.
 
+## UI Admin
+Buka `/admin` (mis. `https://lisensi-server.vercel.app/admin`):
+- Masukkan Admin Token (disimpan di localStorage).
+- Buat lisensi (domain, kedaluwarsa, catatan) → token siap disalin.
+- Lihat daftar & revoke lisensi.
+
 ## Endpoint
 - `GET /` — status.
 - `POST /api/license/activate` — `{ token, domain }` → `{ valid, reason?, exp? }`.

@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
@@ -10,6 +11,7 @@ const store = require('./lib/store');
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: '64kb' }));
+app.use(express.static(path.join(__dirname, 'public')));
 
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || '';
 const keyFor = (sub) => `lic:${String(sub || '').toLowerCase()}`;
@@ -33,7 +35,12 @@ app.get('/', (req, res) => {
     ok: true,
     storage: store.USE_UPSTASH ? 'upstash' : 'memory',
     require_domain: String(process.env.REQUIRE_DOMAIN || 'true') === 'true',
+    ui: '/admin',
   });
+});
+
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.post('/api/license/validate', async (req, res) => {
